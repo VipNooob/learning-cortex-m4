@@ -1,7 +1,7 @@
 #include "spi.h"
 
 
-void spi_init(){
+void spi_init(void){
   // SPI2_Pins:
   // PB12 - NSS, PB13 - SCK, PB14 - MISO, PB15 - MOSI
   RCC->AHB1ENR |= RCC_AHB1ENR_GPIOBEN;
@@ -33,5 +33,14 @@ void spi_init(){
   SPI2->CR1 |= (SPI_CR1_SPE);
 }
 
-void spi_transmitBytes(); 
-void spi_receiveBytes();
+void spi_transmitBytes(uint8_t* tx_buffer, uint16_t length){
+  
+  
+  
+}
+
+void spi_receiveBytes(uint8_t* rx_buffer, uint16_t length){
+
+
+
+}

@@ -7,11 +7,13 @@
 #include "spi.h"
 
 
-#define BUTTON_COOLDOWN_MS 3000
-
 volatile uint32_t debounce_counter_ms = 0;
 volatile uint32_t systick_counter_ms = 0;
 volatile uint32_t delay_counter_ms = 0;
+
+uint8_t spi2_bufferRx[128];
+uint8_t spi2_bufferTx[128];
+
 
 int main(void) {
   // Setup clock: AHB = SYSCLK = 168Mhz, APB1 = 42MHz, APB2 = 84MHz

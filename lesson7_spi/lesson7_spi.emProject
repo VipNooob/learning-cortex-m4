@@ -1,8 +1,9 @@
 <!DOCTYPE CrossStudio_Project_File>
-<solution Name="lesson6_i2c" target="8" version="2">
+<solution Name="lesson7_spi" target="8" version="2">
   <configuration
     Name="Debug"
     c_preprocessor_definitions="DEBUG"
+    c_user_include_directories=".;$(ProjectDir)/lib/clock;$(ProjectDir)/lib/debounce;$(ProjectDir)/lib/gpio;$(ProjectDir)/lib/spi;$(ProjectDir)/lib/utils;$(ProjectDir)/lib/w25q64"
     gcc_debugging_level="Level 3"
     gcc_omit_frame_pointer="Yes"
     gcc_optimization_level="None" />
@@ -13,7 +14,7 @@
     gcc_omit_frame_pointer="Yes"
     gcc_optimization_level="Level 2 balanced"
     link_dedupe_code="Yes" />
-  <project Name="lesson6_i2c">
+  <project Name="lesson7_spi">
     <configuration
       LIBRARY_IO_TYPE="RTT"
       Name="Common"
@@ -50,7 +51,7 @@
     <configuration
       Name="Debug"
       arm_stm32cubeprogrammer_directory="C:/Users/voron/Desktop/CubeProgrammer/tools"
-      c_user_include_directories=".;$(ProjectDir)/lib/clock;$(ProjectDir)/lib/gpio;$(ProjectDir)/lib/debounce;$(ProjectDir)/lib/i2c;$(ProjectDir)/lib/utils"
+      c_user_include_directories=".;$(ProjectDir)/lib/clock;$(ProjectDir)/lib/gpio;$(ProjectDir)/lib/debounce;$(ProjectDir)/lib/spi;$(ProjectDir)/lib/utils;$(ProjectDir)/lib/w25q64"
       debug_target_connection="ST-Link" />
     <folder Name="CMSIS Files">
       <file file_name="STM32F4xx/Device/Include/stm32f4xx.h" />
@@ -81,6 +82,10 @@
       <folder Name="utils">
         <file file_name="lib/utils/utils.h" />
       </folder>
+      <folder Name="w25q64">
+        <file file_name="lib/w25q64/w25q64.c" />
+        <file file_name="lib/w25q64/w25q64.h" />
+      </folder>
     </folder>
     <folder Name="Script Files">
       <file file_name="STM32F4xx/Scripts/STM32F4xx_Target.js">
@@ -93,7 +98,7 @@
         <configuration
           Name="Debug"
           c_system_include_directories="$(StudioIncDir:$(StudioDir)/include)"
-          c_user_include_directories="$(ProjectDir)/lib/clock;$(ProjectDir)/lib/gpio;$(ProjectDir)/lib/spi;$(ProjectDir)/lib/debounce;$(ProjectDir)/lib/utils" />
+          c_user_include_directories="" />
       </file>
     </folder>
     <folder Name="System Files">
