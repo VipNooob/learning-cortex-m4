@@ -1,6 +1,5 @@
 #pragma once
-
-#include "spi.h"
+#include "stdint.h"
 
 
 // RESET
@@ -63,8 +62,8 @@
 #define INDIVIDUAL_BLOCK_LOCK        0x36
 #define INDIVIDUAL_BLOCK_UNLOCK      0x39
 #define READ_BLOCK_LOCK              0x3D
-#define GLOBAL_BLOCK_LOCK           0x7E
-#define GLOBAL_BLOCK_UNLOCK         0x98
+#define GLOBAL_BLOCK_LOCK            0x7E
+#define GLOBAL_BLOCK_UNLOCK          0x98
 
 // POWER MANAGEMENT
 #define POWER_DOWN                   0xB9
@@ -77,9 +76,11 @@
 #define SET_BURST_WITH_WRAP          0x77
 #define BURST_READ_WITH_WRAP         0x0C
 
+// Application constants
+#define FLASH_ADDRESS 0x303030
 
-void w25q64_SendCommand(uint8_t command){
-    // Pin low level    
-    spi_transmitBytes(&command, 1); 
-    // Pin high level
-}
+void w25q64_SendCommand(uint8_t command);
+void w25q64_Reset(void);
+void w25q64_SectorErase(uint32_t sector_address);
+void w25q64_WriteData(uint32_t flash_address, void* rx_buffer, uint16_t length);
+void w25q64_ReadData(uint32_t flash_address, void* rx_buffer, uint16_t length);

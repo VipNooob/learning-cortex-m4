@@ -77,7 +77,9 @@ int main(void) {
 
     // Send blink led sequence to EEPROM  
     i2c_writeBytes(AT24C64_DEVICE_ADDRESS, AT24C64_PAGE_ADDRESS, (uint8_t*)pressed_buttons, ARRAY_SIZE(pressed_buttons));
+
     delay_ms(5);
+
     // Read data from EEPROM and blink led sequence
     i2c_readBytes(AT24C64_DEVICE_ADDRESS, AT24C64_PAGE_ADDRESS, (uint8_t*)eeprom_rx_buffer, ARRAY_SIZE(eeprom_rx_buffer));
 

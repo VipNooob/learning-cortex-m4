@@ -6,7 +6,7 @@
  
 extern volatile uint32_t delay_counter_ms; 
 
-void delay_ms(uint32_t ms){
+static inline void delay_ms(uint32_t ms){
     delay_counter_ms = ms;
     while (delay_counter_ms != 0); 
 }
